@@ -16,7 +16,7 @@ function App() {
   }, [messages, isLoading]);
 
   async function handleSubmit(e) {
-    e.preventDefault();
+     e.preventDefault();
     const trimmed = input.trim();
     if (!trimmed || isLoading) return;
 

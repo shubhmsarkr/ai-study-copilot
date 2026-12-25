@@ -1,9 +1,20 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app import models  # noqa: F401 - registers tables on Base.metadata
+from app.db import Base, engine
 from app.routers import chat
 
-app = FastAPI(title="AI Study & Code Copilot API")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+app = FastAPI(title="AI Study & Code Copilot API", lifespan=lifespan)
 
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
